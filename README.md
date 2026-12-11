@@ -10,6 +10,11 @@ rekening, betalen en status.
 [Code op GitHub](https://github.com/Eliyah2/Las-tapas) ·
 [Live demo](https://las-tapas-mu.vercel.app)
 
+Direct in de demo: [rekening](https://las-tapas-mu.vercel.app/rekening?tafel=1) ·
+[gaststatus](https://las-tapas-mu.vercel.app/status?tafel=1) ·
+[keuken](https://las-tapas-mu.vercel.app/keuken). De demo draait op de laatste
+master, niet op de gemeten versie.
+
 | Gegeven | Waarde |
 | --- | --- |
 | Student | Eliyah Impelmans |
@@ -62,6 +67,20 @@ Niet van mij: de menukaart, de QR-code, de voorraadmodule en de basisapp
 (teamwerk). Het keukenscherm is teamwerk en door mij aangepast in commit
 [`6b4b1ce`](https://github.com/Eliyah2/Las-tapas/commit/6b4b1ce). De
 schermafbeeldingen in `docs/screenshots` zijn van het team.
+
+### Mijn code, direct te openen
+
+| Bestand | Wat het doet |
+| --- | --- |
+| [`app/rekening/page.tsx`](https://github.com/Eliyah2/Las-tapas/blob/master/app/rekening/page.tsx) | rekening per tafel; het bedrag komt van de server |
+| [`app/betalen/[id]/page.tsx`](https://github.com/Eliyah2/Las-tapas/blob/master/app/betalen/%5Bid%5D/page.tsx) | betaalformulier en bevestiging |
+| [`app/status/page.tsx`](https://github.com/Eliyah2/Las-tapas/blob/master/app/status/page.tsx) | live gaststatus via de SSE-stroom |
+| [`lib/payments.ts`](https://github.com/Eliyah2/Las-tapas/blob/master/lib/payments.ts) | betaalsessies, kaartvalidatie en het totaal op de server |
+| [`app/api/betalen/route.ts`](https://github.com/Eliyah2/Las-tapas/blob/master/app/api/betalen/route.ts) | betaalsessie starten of hervatten |
+| [`app/api/betalen/[id]/route.ts`](https://github.com/Eliyah2/Las-tapas/blob/master/app/api/betalen/%5Bid%5D/route.ts) | sessie ophalen en de betaling verwerken |
+| [`docs/checks/portfolio-test.js`](https://github.com/Eliyah2/Las-tapas/blob/master/docs/checks/portfolio-test.js) | de suite met 40 controles |
+| [`docs/checks/eindtest-check.js`](https://github.com/Eliyah2/Las-tapas/blob/master/docs/checks/eindtest-check.js) | de eindtest met 13 controles |
+| [`supabase/schema.sql`](https://github.com/Eliyah2/Las-tapas/blob/master/supabase/schema.sql) | relationeel schema, klaar voor de koppeling (V6) |
 
 ## W2 · Technisch ontwerp
 
@@ -332,3 +351,4 @@ dezelfde feiten en dezelfde grenzen.
 ---
 
 Eliyah Impelmans · MBO-4 Software Developer · 8 december 2026
+Deze pagina is voor het laatst bijgewerkt op 11 december 2026.
