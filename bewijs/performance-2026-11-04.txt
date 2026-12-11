@@ -1,0 +1,43 @@
+PERFORMANCEMETING — Las Tapas — 2026-11-04 09:48
+Doel: eis E9 — gemiddelde API-reactietijd onder 500 ms
+Methode: per endpoint 25 opeenvolgende HTTP-aanroepen, serieel, wandkloktijd gemeten
+Omgeving: productiebuild van de huidige code (next build + next start) op http://127.0.0.1:3200
+Waarom een productiebuild: een dev-server compileert pagina's tijdens het verzoek,
+waardoor de meting de compileertijd meeneemt in plaats van de code zelf.
+
+======================================================================
+
+GET /api/menu
+  aanroepen   : 25
+  HTTP-status : [200]
+  gemiddelde  : 16.2 ms
+  mediaan     : 9.7 ms
+  snelste     : 3.5 ms
+  traagste    : 117.5 ms
+
+GET /api/voorraad/beschikbaar
+  aanroepen   : 25
+  HTTP-status : [200]
+  gemiddelde  : 14.8 ms
+  mediaan     : 11.5 ms
+  snelste     : 6.9 ms
+  traagste    : 34.1 ms
+
+GET /api/betalen/00000000-0000-0000-0000-000000000000
+  aanroepen   : 25
+  HTTP-status : [404]
+  gemiddelde  : 19.1 ms
+  mediaan     : 13.7 ms
+  snelste     : 7.3 ms
+  traagste    : 37.3 ms
+
+======================================================================
+
+Alle 75 aanroepen samen
+  gemiddelde  : 16.7 ms
+  mediaan     : 11.6 ms
+  traagste    : 117.5 ms
+  eis < 500 ms: GEHAALD
+
+Dezelfde grens wordt ook door docs/checks/portfolio-test.js getest
+(5 opeenvolgende calls op /api/voorraad/beschikbaar, grens 500 ms gemiddeld).

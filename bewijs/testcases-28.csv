@@ -1,0 +1,29 @@
+﻿Testnr;User story;Actie met testdata;Verwacht resultaat;Werkelijk resultaat;Geslaagd
+TC-1.1;US1;Bestel 2× Patatas Bravas (€ 6,50) en 1× Paella Mixta (€ 18,50) op de testtafel;Bestelling geaccepteerd, voorraad afgeboekt;"Geaccepteerd; voorraadmutaties geboekt";geslaagd
+TC-1.2;US1;Bestel daarna 1× Gambas al Ajillo (€ 9,00);Tweede bestelling geaccepteerd;Geaccepteerd;geslaagd
+TC-1.3;US1;Open de rekening van de tafel;Totaal € 40,50 (2 × € 6,50 + € 18,50 + € 9,00);€ 40,50, berekend door de server;geslaagd
+TC-1.4;US1;Open de betaalpagina;Bedrag komt van de server en is niet aan te passen;Bedrag van de server;geslaagd
+TC-1.5;US1;Betaal met testkaart 4000 0000 0000 0002;Geweigerd met een leesbare melding;Geweigerd: “De kaart is geweigerd door de bank.”;geslaagd
+TC-1.6;US1;Betaal met 4242 4242 4242 4242, vervaldatum 12/29, CVC 123;Betaling geslaagd, status wordt betaald;Geslaagd, status betaald;geslaagd
+TC-1.7;US1;Bekijk de bevestigingspagina;Bedrag, betaaltijdstip en •••• 4242 zichtbaar;Alle drie zichtbaar;geslaagd
+TC-2.1;US2;Zet de status van een bestelling op bereiden;Status wordt “in bereiding”;Status bijgewerkt;geslaagd
+TC-2.2;US2;Zet de status op klaar;Bestelling verschijnt als gereed voor uitserveren;Gereed voor uitserveren;geslaagd
+TC-2.3;US2;Open /status?tafel=… als gast;Bestelling en voortgang zichtbaar, HTTP 200;HTTP 200, bestelling en voortgang zichtbaar;geslaagd
+TC-2.4;US2;Volg de pagina zonder handmatig te verversen;Live update komt binnen via de SSE-stream;event: orders ontvangen;geslaagd
+TC-2.5;US2;Stuur de status “opgegeten”;"HTTP 400; ongeldige status geweigerd";HTTP 400, geweigerd;geslaagd
+TC-3.1;US3;Plaats meerdere bestellingen op testtafel 2 (1× Churrasco € 22,00 + 3× Tortilla € 5,00);Alle bestellingen geaccepteerd;Alle bestellingen geaccepteerd;geslaagd
+TC-3.2;US3;Zet alle bestellingen van die tafel op klaar;Alle bestellingen bereiken de eindstatus;Alle op gereed;geslaagd
+TC-3.3;US3;Open de rekening van testtafel 2;Eén totaal over alle bestellingen: € 37,00;€ 37,00, berekend door de server;geslaagd
+TC-3.4;US3;Betaal het volledige bedrag in één keer;Betaling geslaagd;Geslaagd;geslaagd
+TC-3.5;US3;Controleer /menu, /keuken, /status en /rekening;Alle pagina’s bereikbaar, HTTP 200;Alle vier HTTP 200;geslaagd
+TC-4.1;US1;Betaal dezelfde sessie een tweede keer;HTTP 409, geen tweede betaling;HTTP 409: “Deze tafel is al afgerekend.”;geslaagd
+TC-4.2;US1;Gebruik kaartnummer 123;Ongeldig kaartnummer geweigerd;Geweigerd;geslaagd
+TC-4.3;US1;Stuur een verkeerd JSON-lichaam naar de API;HTTP 400, geen crash;HTTP 400, server bleef overeind;geslaagd
+TC-4.4;US1;Vraag een rekening op zonder tafelnummer;HTTP 400;HTTP 400;geslaagd
+TC-4.5;US1;Vraag een rekening op voor een onbekende tafel;HTTP 404;HTTP 404;geslaagd
+TC-4.6;US1;Open een onbekende betaalsessie;HTTP 404;HTTP 404;geslaagd
+TC-4.7;US1;Stuur onvolledige kaartgegevens;Betaling geweigerd;Geweigerd;geslaagd
+TC-4.8;US1;Stuur zelf een prijs van € 0,01 mee;Server negeert die prijs en rekent € 6,50;Server rekende € 6,50;geslaagd
+TC-4.9;US2;Stuur “opgegeten” als status via de API;HTTP 400;"HTTP 400; toegestaan: nieuw, bereiden, klaar";geslaagd
+TC-4.10;US1;Gebruik een tafelnummer met scriptinhoud;"Geen uitvoering; HTTP 404";HTTP 404, niets uitgevoerd;geslaagd
+TC-4.11;US3;Vijf opeenvolgende API-aanroepen meten;Gemiddelde reactietijd onder 500 ms;"5 ms over 5 requests; 16,7 ms over 75 op 04-11-2026";geslaagd

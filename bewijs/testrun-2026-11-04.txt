@@ -1,0 +1,107 @@
+======================================================================
+HERSTEST — Las Tapas — 2026-11-04 09:48
+Uitgevoerd op de huidige code in C:\Users\eliya\GitHub\Las-tapas
+Node v22.19.0 · productiebuild (next build + next start) op http://127.0.0.1:3200
+Een productiebuild is gebruikt zodat de compileertijd van de dev-server
+niet in de meetresultaten zit.
+======================================================================
+
+### node docs/checks/portfolio-test.js
+----------------------------------------------------------------------
+
+US1 – Betaalmodule
+  Functioneel
+(node:20452) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/eliya/GitHub/Las-tapas/docs/checks/portfolio-test.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\eliya\GitHub\Las-tapas\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+    ✓ Gast kan bestellen (2× bravas + 1× paella) — voorraadmutaties: 11
+    ✓ Gast kan een tweede bestelling plaatsen
+    ✓ Bediening ziet het juiste totaalbedrag per tafel — verwacht € 40.5, server gaf € 40.5
+    ✓ Betaalpagina haalt het bedrag op bij de server
+    ✓ Geweigerde kaart geeft een nette foutmelding — De kaart is geweigerd door de bank.
+    ✓ Gast kan succesvol betalen met testkaart
+    ✓ Bevestiging toont het bedrag en tijdstip van betaling
+    ✓ Alleen de laatste vier kaartcijfers worden bewaard
+  Technisch  
+    ✓ Dubbel betalen wordt geblokkeerd (409) — Deze tafel is al afgerekend.
+    ✓ Ongeldig kaartnummer wordt geweigerd
+    ✓ Rekening zonder tafelnummer wordt geweigerd (400)
+    ✓ Ongeldige JSON geeft 400 in plaats van een crash
+    ✓ Rekening voor onbekende tafel geeft 404
+    ✓ Onbekende sessie geeft 404
+    ✓ Onvolledige kaartgegevens worden geweigerd
+    ✓ Een door de browser meegestuurde prijs wordt genegeerd — server rekende € 6.5
+
+US2 – Statuskoppeling
+  Functioneel
+    ✓ Chef kan status zetten op 'in bereiding'
+    ✓ Chef kan met één klik naar 'gereed voor uitserveren'
+    ✓ Statuspagina voor de gast is bereikbaar — HTTP 200
+  Technisch  
+    ✓ Ongeldige status wordt server-side geweigerd (400) — Status moet één van zijn: nieuw, bereiden, klaar
+    ✓ Status van onbekende bestelling geeft 404
+    ✓ Ongeldige JSON bij statuswijziging geeft 400
+    ✓ Gast ontvangt live updates via Server-Sent Events — event: orders ontvangen
+    ✓ De live stroom bevat de status van de bestelling van de gast — bestelling 70e0bf53… met status klaar
+
+US3 – Volledig proces
+  Functioneel
+    ✓ Bestellen werkt opnieuw na een eerdere sessie
+    ✓ Alle bestellingen van een tafel raken de eindstatus
+    ✓ Totaal van meerdere bestellingen per tafel klopt — verwacht € 37, server gaf € 37
+    ✓ Betaling van de volledige tafelrekening lukt
+  Technisch  
+    ✓ Voorraadstatus is na de bestellingen nog steeds bereikbaar — HTTP 200
+    ✓ Pagina /rekening geeft HTTP 200 — HTTP 200
+    ✓ Pagina /status geeft HTTP 200 — HTTP 200
+    ✓ Pagina /menu geeft HTTP 200 — HTTP 200
+    ✓ Pagina /keuken geeft HTTP 200 — HTTP 200
+    ✓ Pagina /rekening bestaat en geeft geen serverfout — HTTP 200
+    ✓ Pagina /status bestaat en geeft geen serverfout — HTTP 200
+    ✓ Pagina /menu bestaat en geeft geen serverfout — HTTP 200
+    ✓ Pagina /keuken bestaat en geeft geen serverfout — HTTP 200
+    ✓ Pagina /betalen/00000000-0000-0000-0000-000000000000 bestaat en geeft geen serverfout — HTTP 200
+    ✓ Tafelnummer met scriptinhoud wordt veilig behandeld — HTTP 404
+    ✓ Gemiddelde reactietijd van de API onder 500 ms — 5 ms over 5 requests
+
+================================================================
+TESTRAPPORT — Las Tapas — tafelreeks vjgyy
+================================================================
+Functionele tests : 15/15 geslaagd
+Technische tests  : 25/25 geslaagd
+Totaal            : 40/40 geslaagd
+
+Uitkomst: 40 van 40 controles gelukt
+EXITCODE portfolio-test: 0
+
+### node docs/checks/eindtest-check.js
+----------------------------------------------------------------------
+
+Eindtest volledige proces — tafel TEST-15090 op http://127.0.0.1:3200
+
+0. Beginvoorraad terugzetten (reproduceerbaarheid)
+(node:15032) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/eliya/GitHub/Las-tapas/docs/checks/eindtest-check.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\eliya\GitHub\Las-tapas\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓ Voorraad teruggezet naar beginstand
+1. Bestellen (iPad-flow)
+  ✓ Bestelling 1 geaccepteerd (2× bravas €13,00 + paella €18,50) — voorraadmutaties: 11
+  ✓ Bestelling 2 geaccepteerd (1× gambas €9,00)
+2. Keuken-flow (status aanpassen)
+  ✓ Status → in bereiding
+  ✓ Status → gereed voor uitserveren
+  ✓ Ongeldige status geweigerd (400)
+3. Rekening per tafel
+  ✓ Rekening gestart met totaal € 40,50 — server berekende: € 40.5
+  ✓ Onbekende tafel geweigerd (404)
+4. Betaling
+  ✓ Geweigerde testkaart afgewezen — De kaart is geweigerd door de bank.
+  ✓ Ongeldig kaartnummer afgewezen
+  ✓ Betaling geslaagd, sessie op betaald — betaald om 09:48:08
+  ✓ Alleen de laatste vier cijfers worden bewaard
+  ✓ Dubbel betalen geblokkeerd (409) — Deze tafel is al afgerekend.
+
+Uitkomst: 13 van 13 controles gelukt
+EXITCODE eindtest-check: 0
