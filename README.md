@@ -2,6 +2,10 @@
 
 **Eliyah Impelmans** · MBO-4 Software Developer · Gilde Opleidingen Roermond
 
+**Online:** [portfolio](https://site-f3f4ec5c6d31434db5b1e04d3973ad4d.freebuff.page/) ·
+[examendossier](https://site-f3f4ec5c6d31434db5b1e04d3973ad4d.freebuff.page/examendossier) ·
+**Nieuwste document (v7.0 · 8 december 2026):** [PDF](Examenportfolio-W2-W4-Eliyah-Impelmans.pdf)
+
 Examenportfolio voor **B1-K1-W2 (technisch ontwerp)** en **B1-K1-W4 (testen)**.
 Project: **Las Tapas**, een digitaal tafelbestelsysteem. Mijn deel is de gastroute:
 rekening, betalen en status.
